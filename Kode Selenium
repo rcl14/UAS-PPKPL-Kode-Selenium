@@ -1,0 +1,28 @@
+from selenium import webdriver
+from selenium.webdriver.common.by import By
+from selenium.webdriver.support.ui import Select
+import time
+
+driver = webdriver.Chrome()
+
+# TC-01 Membuka dashboard antrean termal
+driver.get("http://127.0.0.1:8000/thermal/queue")
+assert "Antrean" in driver.page_source or "Thermal" in driver.page_source
+
+# TC-02 Membuka halaman form pemanasan
+driver.get("http://127.0.0.1:8000/thermal/create")
+assert "temperature_celsius" in driver.page_source
+
+# TC-03 Mengisi form dengan suhu dan durasi valid 
+sample_dropdown = Select(driver.find_element(By.ID, "sample_id")) 
+sample_dropdown.select_by_index(1)
+
+driver.find_element(By.ID, "temperature_celsius").clear() 
+driver.find_element(By.ID, "temperature_celsius").send_keys("96")
+
+driver.find_element(By.ID, "duration_minutes").clear() 
+driver.find_element(By.ID, "duration_minutes").send_keys("15")
+
+time.sleep(2) 
+
+driver.quit()
